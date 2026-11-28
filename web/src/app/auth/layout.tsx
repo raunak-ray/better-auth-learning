@@ -39,13 +39,8 @@ export default async function AuthLayout({ children }: LayoutProps<"/">) {
   }
 
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-black text-white">
-        {children}
-      </body>
-    </html>
+    <div className="min-h-full flex flex-col bg-black text-white">
+      {children}
+    </div>
   );
 }
