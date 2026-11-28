@@ -9,9 +9,12 @@ import {
   CardContent,
 } from "@/components/motion/card";
 import { Input } from "@/components/motion/input";
-import { Eye, EyeClosed, Lock, Mail, User } from "lucide-react";
+import { Eye, EyeClosed, Lock, Mail } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/motion/button/base";
+import GithubIcon from "./GithubIcon";
+import GithubLogin from "./GithubLogin";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -34,9 +37,7 @@ export default function LoginForm() {
     try {
       setLoading(true);
 
-      console.log({ email, password });
-
-      const { data } = await authClient.signIn.email(
+      await authClient.signIn.email(
         {
           email,
           password,
@@ -46,7 +47,7 @@ export default function LoginForm() {
           onError: (ctx) => setError(ctx.error.message),
         },
       );
-    } catch (err) {
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -115,6 +116,11 @@ export default function LoginForm() {
             Login
           </StatefulButton>
         </form>
+
+        <div className="mt-2 flex flex-col gap-2">
+          <h1 className="text-white text-center w-full font-bold">or</h1>
+          <GithubLogin />
+        </div>
       </CardContent>
     </Card>
   );

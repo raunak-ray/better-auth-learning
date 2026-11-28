@@ -11,8 +11,8 @@ import {
 import { Input } from "@/components/motion/input";
 import { Eye, EyeClosed, Lock, Mail, User } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import Router from "next/router";
 import { useRouter } from "next/navigation";
+import GithubLogin from "./GithubLogin";
 
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -36,19 +36,18 @@ export default function RegisterForm() {
     try {
       setLoading(true);
 
-      console.log({ name, email, password });
-
-      const { data, error } = await authClient.signUp.email({
-        email,
-        password,
-        name,
-      }, {
-        onSuccess: () => router.push("/dashboard"),
-        onError: (ctx) => setError(ctx.error.message),
-      });
-
-      console.log(data);
-    } catch (err) {
+      await authClient.signUp.email(
+        {
+          email,
+          password,
+          name,
+        },
+        {
+          onSuccess: () => router.push("/dashboard"),
+          onError: (ctx) => setError(ctx.error.message),
+        },
+      );
+    } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
@@ -127,6 +126,11 @@ export default function RegisterForm() {
             Register
           </StatefulButton>
         </form>
+
+        <div className="mt-2 flex flex-col gap-2">
+          <h1 className="text-white text-center w-full font-bold">or</h1>
+          <GithubLogin />
+        </div>
       </CardContent>
     </Card>
   );

@@ -17,12 +17,12 @@ export default function UserCard() {
       <CardHeader className="flex justify-between items-center">
         <CardTitle className="text-white">User</CardTitle>
 
-        <div className="bg-blue-200/40 rounded-full p-2">
-          <Image
+        <div className="bg-blue-200/40 rounded-full p-0.5 w-14 h-14">
+          <img
             alt="image"
             src={user.data?.user.image || "/vercel.svg"}
-            width={15}
-            height={15}
+
+            className="object-cover rounded-full"
           />
         </div>
       </CardHeader>
