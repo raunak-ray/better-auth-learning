@@ -3,8 +3,12 @@ import errorMiddleware from "./middleware/error.middleware";
 import notFoundMiddleware from "./middleware/notFound.middleware";
 import { getTimeStamp } from "./utils/helpers";
 import { successResponse } from "./utils/responseHelpers";
+import { toNodeHandler } from "better-auth/node";
+import { auth } from "./config/auth";
 
 const app = express();
+
+app.all("/api/auth/*splat", toNodeHandler(auth));
 
 app.use(express.json());
 
