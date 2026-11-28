@@ -1,12 +1,5 @@
 "use client";
 
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "@/components/ui/navigation-menu";
-
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -21,18 +14,18 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <NavigationMenu className="rounded-full bg-white/10 px-4 py-3">
-      <NavigationMenuList className="flex gap-2">
+    <nav className="rounded-full bg-white/10 px-4 py-3">
+      <ul className="flex gap-2">
         {links.map((link) => {
           const isActive = pathname === link.href;
 
           return (
-            <NavigationMenuItem key={link.href}>
-              <NavigationMenuLink
-                render={<Link href={link.href} />}
+            <li key={link.href}>
+              <Link
+                href={link.href}
                 data-active={isActive}
                 className="
-                  rounded-full px-4 py-2 text-sm
+                  inline-block rounded-full px-4 py-2 text-sm
                   text-white bg-transparent
                   transition-colors duration-200
                   hover:bg-white/90 hover:text-black
@@ -41,11 +34,11 @@ export default function Navbar() {
                 "
               >
                 {link.name}
-              </NavigationMenuLink>
-            </NavigationMenuItem>
+              </Link>
+            </li>
           );
         })}
-      </NavigationMenuList>
-    </NavigationMenu>
+      </ul>
+    </nav>
   );
 }

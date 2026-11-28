@@ -8,13 +8,12 @@ import {
   CardTitle,
 } from "@/components/motion/card";
 import { authClient } from "@/lib/auth-client";
-import Image from "next/image";
 
 export default function UserCard() {
   const user = authClient.useSession();
   return (
-    <Card className="bg-white/10 border-white/10">
-      <CardHeader className="flex justify-between items-center">
+    <Card className="bg-white/10 border-white/10 min-w-sm" size="compact">
+      <CardHeader className="flex justify-between items-start">
         <CardTitle className="text-white">User</CardTitle>
 
         <div className="bg-blue-200/40 rounded-full p-0.5 w-14 h-14">
