@@ -10,6 +10,9 @@ import {
 } from "@/components/motion/card";
 import { Input } from "@/components/motion/input";
 import { Eye, EyeClosed, Lock, Mail, User } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import Router from "next/router";
+import { useRouter } from "next/navigation";
 
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -17,7 +20,9 @@ export default function RegisterForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState<string>("");
+
+  const router = useRouter();
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -33,7 +38,16 @@ export default function RegisterForm() {
 
       console.log({ name, email, password });
 
-      // TODO: Connect Better Auth here.
+      const { data, error } = await authClient.signUp.email({
+        email,
+        password,
+        name,
+      }, {
+        onSuccess: () => router.push("/dashboard"),
+        onError: (ctx) => setError(ctx.error.message),
+      });
+
+      console.log(data);
     } catch (err) {
       setError("Something went wrong. Please try again.");
     } finally {

@@ -10,6 +10,8 @@ import {
 } from "@/components/motion/card";
 import { Input } from "@/components/motion/input";
 import { Eye, EyeClosed, Lock, Mail, User } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -17,6 +19,8 @@ export default function LoginForm() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const router = useRouter();
 
   const handleSubmit = async (e: any) => {
     e.preventDefault();
@@ -32,7 +36,16 @@ export default function LoginForm() {
 
       console.log({ email, password });
 
-      // TODO: Connect Better Auth here.
+      const { data } = await authClient.signIn.email(
+        {
+          email,
+          password,
+        },
+        {
+          onSuccess: () => router.push("/dashboard"),
+          onError: (ctx) => setError(ctx.error.message),
+        },
+      );
     } catch (err) {
       setError("Something went wrong. Please try again.");
     } finally {

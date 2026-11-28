@@ -5,8 +5,18 @@ import { getTimeStamp } from "./utils/helpers";
 import { successResponse } from "./utils/responseHelpers";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./config/auth";
+import cors from "cors";
+import { env } from "./config/env";
 
 const app = express();
+
+app.use(
+  cors({
+    origin: env.WEB_URL,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    credentials: true
+  }),
+);
 
 app.all("/api/auth/*splat", toNodeHandler(auth));
 
